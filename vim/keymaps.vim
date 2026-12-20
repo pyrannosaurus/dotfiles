@@ -5,6 +5,7 @@ vnoremap <leader>fm :Autoformat<CR>
 " Clear search highlights
 nnoremap <leader>/ :nohlsearch<CR>
 
+" Shared keys: if you change these, update the table in README.md and the other configs
 " Splits, using the same keys as tmux and Hammerspoon's window mode
 " Focus. vim-tmux-navigator replaces the Ctrl maps with ones that also cross into
 " tmux panes; nmap makes the leader maps follow whichever is active

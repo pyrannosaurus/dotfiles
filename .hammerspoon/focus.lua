@@ -1,5 +1,6 @@
 local mode = require("mode")
 
+-- Shared keys: if you change these, update the table in README.md and the other configs
 local focusDirections = {
     h = { name = "Left",  method = "focusWindowWest" },
     j = { name = "Down",  method = "focusWindowSouth" },

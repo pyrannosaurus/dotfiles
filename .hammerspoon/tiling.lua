@@ -1,5 +1,6 @@
 local mode = require("mode")
 
+-- Shared keys: if you change these, update the table in README.md and the other configs
 local tileLayouts = {
     h = { name = "Left Half",    unit = { x = 0.0, y = 0.0, w = 0.5, h = 1.0 } },
     l = { name = "Right Half",   unit = { x = 0.5, y = 0.0, w = 0.5, h = 1.0 } },

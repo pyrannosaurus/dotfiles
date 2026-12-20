@@ -2,6 +2,7 @@
 " <leader>w enters, Esc exits. The split keys from keymaps.vim work without the
 " leader, like Hammerspoon's window mode. Vim has no custom modes, so this reads
 " keys in a loop
+" Shared keys: if you change these, update the table in README.md and the other configs
 let s:split_keys = {
     \ 'h': 'h', 'j': 'j', 'k': 'k', 'l': 'l',
     \ 'H': 'H', 'J': 'J', 'K': 'K', 'L': 'L',
