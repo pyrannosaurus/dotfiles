@@ -34,8 +34,10 @@ This config expects the following tools to be installed on your system:
 | Tool | Purpose | Install Command (MacOS) |
 | :--- | :--- | :--- |
 | Pyright | Python LSP | npm install -g pyright |
+| TypeScript LS | JS/TS LSP | npm install -g typescript typescript-language-server |
 | Prettier | JS/TS Formatter | npm install -g prettier |
 | Sqlfluff | SQL Formatter | pip install sqlfluff |
+| sqlfmt | SQL Formatter (:Sqlfmt) | pip install 'shandy-sqlfmt[jinjafmt]' |
 | Node.js | Required for LSPs | brew install node |
 
 ## Note on Tmux

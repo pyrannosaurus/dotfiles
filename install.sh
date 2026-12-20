@@ -56,3 +56,13 @@ if [ -d "$BACKUP_DIR" ]; then
     echo "Your old configurations were moved to: $BACKUP_DIR"
 fi
 echo "Next steps: Open nvim and run :PlugInstall"
+
+# Optional tools the Neovim config uses
+check_tool() {
+    command -v "$1" >/dev/null || echo "Missing $1. Install with: $2"
+}
+check_tool pyright "npm install -g pyright"
+check_tool typescript-language-server "npm install -g typescript typescript-language-server"
+check_tool prettier "npm install -g prettier"
+check_tool sqlfluff "pip install sqlfluff"
+check_tool sqlfmt "pip install 'shandy-sqlfmt[jinjafmt]'"
