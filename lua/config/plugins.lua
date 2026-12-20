@@ -89,6 +89,8 @@ local wk_status, wk = pcall(require, 'which-key')
 if wk_status then
     wk.setup({
         delay = 500,
+        -- Hide diffview's internal fold maps
+        filter = function(mapping) return mapping.desc ~= 'diffview_ignore' end,
         -- Only Space, not every key that starts a longer shortcut
         triggers = { { '<leader>', mode = { 'n', 'v' } } },
         plugins = { marks = false, registers = false, spelling = { enabled = false } },
@@ -133,6 +135,10 @@ if wk_status then
         { '<leader>gp', desc = 'Push' },
         { '<leader>gb', desc = 'Blame' },
         { '<leader>gd', desc = 'Diff' },
+        { '<leader>gr', desc = 'Review a PR or branch' },
+        { '<leader>gm', desc = 'Review my changes' },
+        { '<leader>go', desc = 'Open the PR in the browser' },
+        { '<leader>gq', desc = 'Close the review' },
         { '<leader>h', desc = 'Focus left' },
         { '<leader>j', desc = 'Focus down' },
         { '<leader>k', desc = 'Focus up' },

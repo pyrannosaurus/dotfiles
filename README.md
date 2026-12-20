@@ -56,11 +56,35 @@ This config expects the following tools to be installed on your system:
 | ripgrep | Text search in fzf (`<leader>fg`) | brew install ripgrep |
 | lua-language-server | Lua LSP | brew install lua-language-server |
 | Pyright | Python LSP | npm install -g pyright |
-| TypeScript LS | JS/TS LSP | npm install -g typescript typescript-language-server |
+| TypeScript LS | JS/TS LSP | npm install -g typescript typescript-language-server (on Node 18: typescript@5 typescript-language-server@4) |
 | Prettier | JS/TS Formatter | npm install -g prettier |
 | Sqlfluff | SQL Formatter | pip install sqlfluff |
 | sqlfmt | SQL Formatter (:Sqlfmt) | pip install 'shandy-sqlfmt[jinjafmt]' |
 | Node.js | Required for LSPs | brew install node |
+| gh | List PRs to review (`<leader>gr`); then run `gh auth login` once | brew install gh |
+
+## Reviewing changes
+Neovim shows changes the way a GitHub PR does: a list of changed files, old and new side by side, and unchanged code collapsed.
+
+- `Space g m`: your current branch compared with the default branch, including uncommitted changes and new files. These are your real files, so you can fix things as you go. `:ReviewMine develop` compares with another branch.
+- `Space g r`: pick an open PR, or another branch. It opens in its own git worktree under `~/.local/share/nvim/reviews`, so your checkout is never touched. `:Review 123` opens a PR by number; `:Review branch base` compares any two branches.
+
+The right side is the real file, so `gd`, `grr` and the rest work; they open in a new tab, and `Space g q` comes back. `node_modules` and virtualenvs are linked from your checkout, so the PR uses your installed versions.
+
+| In a review | Keys |
+| :--- | :--- |
+| Expand / collapse unchanged code | `za` (`zR` all, `zM` collapse again) |
+| Next / previous change | `]c` / `[c` |
+| Next / previous file | `]f` / `[f` |
+| Mark the file viewed and go to the next | `Space g v` |
+| Hide viewed files (in the file list) | `H` |
+| Show or hide the file list | `Space T` |
+| Side by side / one column | `g Ctrl-x` |
+| Open the PR on GitHub | `Space g o` |
+| Help with every key | `g?` |
+| Close | `Space g q` |
+
+Viewed marks are kept until the file changes. Closing a PR review removes its worktree, unless you edited, added or committed something there; then it's kept and reopens as you left it (files git ignores aren't counted). A PR's git hooks never run.
 
 ## Note on Tmux
 `.tmux.conf` loads `.tmux.mac.conf` or `.tmux.linux.conf` depending on the OS, and expects them in ~/dotfiles. It also loads `~/.tmux.private` if it exists, for anything that should not be in source control.

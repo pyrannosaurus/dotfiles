@@ -18,6 +18,8 @@ if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
             Plug 'navarasu/onedark.nvim'
             Plug 'kylechui/nvim-surround'
             Plug 'lewis6991/gitsigns.nvim'
+            " Maintained version of sindrets/diffview.nvim; set up in lua/config/review.lua
+            Plug 'dlyongemallo/diffview-plus.nvim'
             " noice needs nui
             Plug 'MunifTanjim/nui.nvim'
             Plug 'folke/noice.nvim'

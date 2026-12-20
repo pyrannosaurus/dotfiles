@@ -12,3 +12,4 @@ end
 -- Neovim-only configuration, in lua/config/
 require('config.lsp')
 require('config.plugins')
+require('config.review')

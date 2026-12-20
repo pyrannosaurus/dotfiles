@@ -96,3 +96,10 @@ nnoremap <leader>gc :Git commit<CR>
 nnoremap <leader>gp :if confirm('Push to remote?', "&Yes\n&No", 2) == 1 <Bar> execute 'Git push' <Bar> endif<CR>
 nnoremap <leader>gb :Git blame<CR>
 nnoremap <leader>gd :Gvdiffsplit<CR>
+if has('nvim')
+    " Review a PR or branch, or your own changes, like GitHub shows them (lua/config/review.lua)
+    nnoremap <leader>gr <Cmd>Review<CR>
+    nnoremap <leader>gm <Cmd>ReviewMine<CR>
+    nnoremap <leader>go <Cmd>lua require('config.review').open_in_browser()<CR>
+    nnoremap <leader>gq <Cmd>lua require('config.review').close()<CR>
+endif

@@ -26,15 +26,18 @@ vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }
 
 -- LSP Keybindings & Behavior
 -- This only attaches these maps when an LSP is actually active in a buffer
--- References is Neovim's built-in grr (a gr map would wait on grr, grn, etc.)
+-- References is grr, like Neovim's built-in one (a gr map would wait on grr, grn, etc.)
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('UserLspConfig', {}),
     callback = function(ev)
         local opts = { buffer = ev.buf, silent = true }
+        -- During a review these open in a new tab, so the diff stays put
+        local jump = require('config.review').lsp
         local maps = {
-            gd = vim.lsp.buf.definition,
-            gD = vim.lsp.buf.declaration,
-            gi = vim.lsp.buf.implementation,
+            gd = jump(vim.lsp.buf.definition),
+            gD = jump(vim.lsp.buf.declaration),
+            gi = jump(vim.lsp.buf.implementation),
+            grr = jump(vim.lsp.buf.references, true),
             K = vim.lsp.buf.hover,
             ['<leader>e'] = vim.diagnostic.open_float,
             ['[d'] = function() vim.diagnostic.jump({ count = -1, float = true }) end,

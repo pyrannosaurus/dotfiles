@@ -47,8 +47,9 @@ if exists('+showcmdloc')
         " One status line across the bottom, so the badge is always in the same spot.
         " Each split has its file name at the top instead, bright in the active one
         set laststatus=3
-        " The file tree shows how to close it, since its name isn't useful
-        let &winbar = ' %{%&filetype ==# "nerdtree" ? "Space T to close" : "' . s:file . '"%}'
+        " The file tree and the review's file list say how to close them, since their names
+        " aren't useful. The diffs in a review have their own (lua/config/review.lua)
+        let &winbar = ' %{%&filetype ==# "nerdtree" ? "Space T to close" : &filetype ==# "DiffviewFiles" ? "Changed files (Space T hides)" : "' . s:file . '"%}'
         let &statusline = '%=' . s:badge . '%=' . s:position
         highlight WinBar cterm=bold ctermfg=180 ctermbg=237 gui=bold guifg=#e5c07b guibg=#393f4a
         highlight WinBarNC cterm=NONE ctermfg=245 ctermbg=236 gui=NONE guifg=#848b98 guibg=#31353f
