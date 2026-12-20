@@ -38,6 +38,14 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 | New split | | `\|` and `-` | `\|` and `-` |
 | Resize | | arrows | `=` evens out |
 
+tmux windows and Vim tabs also share keys. These always need the prefix or leader:
+
+| | tmux | Vim |
+| :--- | :--- | :--- |
+| New | Ctrl-Space c | Space c |
+| Next | Ctrl-Space n | Space n |
+| Previous | Ctrl-Space N | Space N |
+
 ## Backups
 The install.sh script is non-destructive. If it detects existing configuration files, it will move them to a timestamped backup folder in your home directory (e.g., ~/.bkp_configs/20260102_123005) before creating the new symlinks.
 

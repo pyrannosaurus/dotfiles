@@ -34,6 +34,10 @@ nnoremap <leader>= <C-w>=
 " New split: side by side, stacked
 nnoremap <leader><Bar> :vsplit<CR>
 nnoremap <leader>- :split<CR>
+" Tabs, using the same keys as tmux windows: new, next, previous
+nnoremap <leader>c :tabnew<CR>
+nnoremap <leader>n gt
+nnoremap <leader>N gT
 
 " Find files, text in files (needs ripgrep), and open buffers
 nnoremap <leader>ff :Files<CR>
