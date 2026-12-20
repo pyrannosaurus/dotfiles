@@ -31,3 +31,7 @@ do
     [ -f "$file" ] && . "$file"
 done
 alias grepdev='grep --color=auto --exclude-dir={.git,node_modules,venv,env,__pycache__,site-packages,dist,build,.next,.perl-libs}'
+PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
+alias ll='ls -lh'
+alias la='ls -lah'
+alias lt='ls -larth'

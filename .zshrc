@@ -29,3 +29,14 @@ bindkey -M vicmd '/' history-incremental-search-forward
 bindkey '^?' backward-delete-char
 bindkey '^h' backward-delete-char
 bindkey -M viins 'kj' vi-cmd-mode
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Machine-specific settings and secrets (not in git)
+[ -f "$HOME/.local_config" ] && . "$HOME/.local_config"
+
+alias ll='ls -lGh'
+alias la='ls -lAGh'
+alias lt='ls -lArtGh'
