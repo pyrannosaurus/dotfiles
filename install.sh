@@ -28,6 +28,10 @@ safe_link "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 safe_link "$DOTFILES_DIR/vimrc.vim" "$HOME/.vimrc"
 safe_link "$DOTFILES_DIR/init.lua" "$HOME/.config/nvim/init.lua"
 safe_link "$DOTFILES_DIR/vimrc.vim" "$HOME/.config/nvim/vimrc.vim"
+# Hammerspoon is macOS only
+if [ "$(uname)" = "Darwin" ]; then
+    safe_link "$DOTFILES_DIR/.hammerspoon" "$HOME/.hammerspoon"
+fi
 
 # 3. Bootstrap vim-plug for Neovim if not present
 #if [ ! -f ~/.local/share/nvim/site/autoload/plug.vim ]; then

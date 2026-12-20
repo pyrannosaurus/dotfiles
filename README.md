@@ -7,6 +7,7 @@ A portable configuration for Neovim (v0.11+), Vim, Tmux, and Zsh/Bash.
 - `vimrc.vim`: Shared Vim/Neovim settings (Plugins, Keybinds).
 - `.tmux.conf`: Terminal multiplexer config.
 - `.zshrc` / `.bashrc`: Shell configurations.
+- `.hammerspoon/`: Window management and app shortcuts (macOS only).
 - `.local_config`: Should live in home directory, for anything machine-specific that should not be in source control
 
 ## Installation
