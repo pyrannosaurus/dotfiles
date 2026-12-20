@@ -28,6 +28,7 @@ safe_link "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 safe_link "$DOTFILES_DIR/vimrc.vim" "$HOME/.vimrc"
 safe_link "$DOTFILES_DIR/init.lua" "$HOME/.config/nvim/init.lua"
 safe_link "$DOTFILES_DIR/vimrc.vim" "$HOME/.config/nvim/vimrc.vim"
+safe_link "$DOTFILES_DIR/lua" "$HOME/.config/nvim/lua"
 # Hammerspoon is macOS only
 if [ "$(uname)" = "Darwin" ]; then
     safe_link "$DOTFILES_DIR/.hammerspoon" "$HOME/.hammerspoon"
@@ -57,10 +58,11 @@ if [ -d "$BACKUP_DIR" ]; then
 fi
 echo "Next steps: Open nvim and run :PlugInstall"
 
-# Optional tools the Neovim config uses
+# Optional tools the Neovim config and shell aliases use
 check_tool() {
     command -v "$1" >/dev/null || echo "Missing $1. Install with: $2"
 }
+check_tool tree "brew install tree (or your package manager)"
 check_tool pyright "npm install -g pyright"
 check_tool typescript-language-server "npm install -g typescript typescript-language-server"
 check_tool prettier "npm install -g prettier"

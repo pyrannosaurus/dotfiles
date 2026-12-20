@@ -12,6 +12,8 @@ fi
 alias ll='ls -lh'
 alias la='ls -lAh'
 alias lt='ls -lArth'
+# Two levels deep; add -L 3 to go further
+alias t2='tree -L 2 -C --dirsfirst -I "node_modules|.git|__pycache__|venv"'
 alias grepdev='grep --color=auto --exclude-dir={.git,node_modules,venv,env,__pycache__,site-packages,dist,build,.next,.perl-libs}'
 
 # Machine-specific settings and secrets (not in git). Last, so they win

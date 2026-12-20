@@ -3,8 +3,8 @@
 A portable configuration for Neovim (v0.11+), Vim, Tmux, and Zsh/Bash.
 
 ## Structure
-- `init.lua`: Neovim entry point (LSP, Treesitter).
-- `vimrc.vim`: Shared Vim/Neovim settings (Plugins, Keybinds).
+- `init.lua`: Neovim entry point. Loads `vimrc.vim`, then `lua/config/` (LSP, Treesitter).
+- `vimrc.vim`: Shared Vim/Neovim entry point. Loads the files in `vim/` (Plugins, Keybinds, etc.).
 - `.tmux.conf`: Terminal multiplexer config.
 - `.zshrc` / `.bashrc`: Shell-specific configuration (prompt, vi mode, history).
 - `shell_common.sh`: Aliases and PATH shared by both shells. Expects the repo to be in ~/dotfiles.
@@ -34,6 +34,7 @@ This config expects the following tools to be installed on your system:
 
 | Tool | Purpose | Install Command (MacOS) |
 | :--- | :--- | :--- |
+| tree | Folder listing (t2 alias) | brew install tree |
 | Pyright | Python LSP | npm install -g pyright |
 | TypeScript LS | JS/TS LSP | npm install -g typescript typescript-language-server |
 | Prettier | JS/TS Formatter | npm install -g prettier |
