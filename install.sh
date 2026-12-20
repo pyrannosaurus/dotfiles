@@ -31,6 +31,17 @@ safe_link "$DOTFILES_DIR/vimrc.vim" "$HOME/.config/nvim/vimrc.vim"
 # Hammerspoon is macOS only
 if [ "$(uname)" = "Darwin" ]; then
     safe_link "$DOTFILES_DIR/.hammerspoon" "$HOME/.hammerspoon"
+
+    # Spoons are downloaded rather than kept in the repo
+    SPOONS_DIR="$DOTFILES_DIR/.hammerspoon/Spoons"
+    if [ ! -d "$SPOONS_DIR/KSheet.spoon" ]; then
+        echo "Installing KSheet for Hammerspoon..."
+        mkdir -p "$SPOONS_DIR"
+        curl -fsSL -o "$SPOONS_DIR/KSheet.spoon.zip" \
+            https://github.com/Hammerspoon/Spoons/raw/master/Spoons/KSheet.spoon.zip \
+            && unzip -q "$SPOONS_DIR/KSheet.spoon.zip" -d "$SPOONS_DIR"
+        rm -f "$SPOONS_DIR/KSheet.spoon.zip"
+    fi
 fi
 
 # 3. Bootstrap vim-plug for Neovim if not present

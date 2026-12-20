@@ -7,6 +7,7 @@ local modules = {
     "monitors",
     "apps",
     "cheatsheet",
+    "appsheet",
 }
 
 -- ipairs goes through the list in order, so modules load top to bottom

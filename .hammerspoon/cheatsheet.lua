@@ -33,7 +33,7 @@ local text = table.concat({
     formatSection("Tile", tileLayouts, true),
     "Monitors\n" .. line("o", "Focus Next Monitor") .. "\n" .. line("o", "Move Window to Next Monitor", true),
     "Window Mode (" .. CTRL_CMD .. " W, Esc to exit)\n  Any " .. CTRL_CMD .. " shortcut without the " .. CTRL_CMD,
-    "Meta\n" .. line("r", "Reload Config") .. "\n" .. line("/", "Toggle Cheat Sheet"),
+    "Meta\n" .. line("r", "Reload Config") .. "\n" .. line("/", "Toggle Cheat Sheet") .. "\n" .. line("/", "Current App's Shortcuts", true),
 }, "\n\n")
 
 -- At the bottom edge so it grows upward instead of running off the screen
