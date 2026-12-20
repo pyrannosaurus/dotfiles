@@ -15,3 +15,33 @@ if has('nvim')
     highlight LspReferenceText cterm=bold ctermbg=238 guibg=#444444
     highlight LspReferenceWrite cterm=bold ctermbg=237 guibg=#404060
 endif
+
+" --- Typed Keys ---
+" Show a half-typed command (like 2d or <leader>f) as a bright badge in the middle
+" of the status line, instead of as plain text in the bottom right corner
+set showcmd
+if exists('+showcmdloc')
+    set showcmdloc=statusline laststatus=2
+    highlight TypedKeys cterm=bold ctermfg=235 ctermbg=180 gui=bold guifg=#282c34 guibg=#e5c07b
+    " Vim writes the space key as <20>. Only Neovim can read the keys to reword that
+    function! TypedKeys() abort
+        return substitute(nvim_eval_statusline('%S', {}).str, '<20>', 'SPC ', 'g')
+    endfunction
+    let s:keys = has('nvim') ? '%{TypedKeys()}' : '%S'
+    " Only the active window gets the badge, not every split
+    let s:badge = '%{%win_getid() == g:actual_curwin ? "%(%#TypedKeys# ' . s:keys . ' %*%)" : ""%}'
+    let s:file = '%<%f %h%w%m%r'
+    let s:position = '%-14.(%l,%c%V%) %P'
+    if has('nvim')
+        " One status line across the bottom, so the badge is always in the same spot.
+        " Each split has its file name at the top instead, bright in the active one
+        set laststatus=3
+        let &winbar = ' ' . s:file
+        let &statusline = '%=' . s:badge . '%=' . s:position
+        highlight WinBar cterm=bold ctermfg=180 ctermbg=237 gui=bold guifg=#e5c07b guibg=#393f4a
+        highlight WinBarNC cterm=NONE ctermfg=245 ctermbg=236 gui=NONE guifg=#848b98 guibg=#31353f
+    else
+        " Vim can't do that, so every split keeps its own status line
+        let &statusline = s:file . '%=' . s:badge . '%=' . s:position
+    endif
+endif
