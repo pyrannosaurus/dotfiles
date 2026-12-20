@@ -31,7 +31,8 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 
 | | Hammerspoon | tmux | Vim |
 | :--- | :--- | :--- | :--- |
-| Enter mode | Ctrl-Cmd-w | Ctrl-Space w | Space w |
+| Leader | Ctrl-Cmd (held) | Ctrl-Space | Space |
+| Enter mode (after leader) | w | w | w |
 | Focus | hjkl | hjkl | hjkl |
 | Move to that side | HJKL | HJKL | HJKL |
 | Maximize | F | F | F |
@@ -40,7 +41,7 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 | New tab/window | | c | c |
 | Next / previous tab/window | | n / N | n / N |
 
-In tmux and Vim, these also work outside the mode, after Ctrl-Space or Space.
+In tmux and Vim, these also work outside the mode, after the leader.
 
 ## Backups
 The install.sh script is non-destructive. If it detects existing configuration files, it will move them to a timestamped backup folder in your home directory (e.g., ~/.bkp_configs/20260102_123005) before creating the new symlinks.
