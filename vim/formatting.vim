@@ -1,15 +1,32 @@
-" --- Autoformat Config ---
-let g:formatdef_prettier = '"prettier --stdin-filepath ".expand("%")'
-let g:formatters_javascript = ['prettier']
-let g:formatters_typescript = ['prettier']
-let g:formatdef_sqlfluff = '"sqlfluff fix --dialect tsql --disable-progress-bar - - < <(cat)"'
-let g:formatters_sql = ['sqlfluff']
+" --- Formatting (neoformat) ---
+let g:neoformat_enabled_javascript = ['prettier']
+let g:neoformat_enabled_javascriptreact = ['prettier']
+let g:neoformat_enabled_typescript = ['prettier']
+let g:neoformat_enabled_typescriptreact = ['prettier']
+" format rather than fix: fix reports failure if any lint problem can't be fixed
+let g:neoformat_sql_sqlfluff = {
+    \ 'exe': 'sqlfluff',
+    \ 'args': ['format', '--dialect', 'tsql', '--disable-progress-bar', '-'],
+    \ 'stdin': 1,
+    \ }
+let g:neoformat_enabled_sql = ['sqlfluff']
 
-" Only format on save if the formatter exists; otherwise vim-autoformat falls
-" back to re-indenting the file with Vim's own rules
-function! s:FormatOnSave(formatter)
-    if exists(':Autoformat') && executable(a:formatter)
-        Autoformat
+" Does nothing if the plugin or formatter is missing. If the formatter fails, the
+" file is saved as typed, and a message replaces Vim's own 'written' one
+function! s:FormatOnSave(formatter) abort
+    let b:format_failed = ''
+    if exists(':Neoformat') && executable(a:formatter)
+        silent Neoformat
+        if v:shell_error
+            let b:format_failed = a:formatter
+        endif
+    endif
+endfunction
+
+function! s:ReportFailure() abort
+    if !empty(get(b:, 'format_failed', ''))
+        redraw
+        echohl WarningMsg | echo b:format_failed . ' failed, saved without formatting' | echohl None
     endif
 endfunction
 
@@ -17,6 +34,7 @@ augroup AutoFormatting
     autocmd!
     autocmd BufWritePre *.js,*.jsx,*.ts,*.tsx call s:FormatOnSave('prettier')
     autocmd BufWritePre *.sql call s:FormatOnSave('sqlfluff')
+    autocmd BufWritePost *.js,*.jsx,*.ts,*.tsx,*.sql call s:ReportFailure()
 augroup END
 
 command! -range=% Sqlfmt <line1>,<line2>!sqlfmt - 2>/dev/null

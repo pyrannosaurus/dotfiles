@@ -3,7 +3,7 @@
 if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
     call plug#begin('~/.config/nvim/plugged')
         Plug 'andymass/vim-matchup'
-        Plug 'Chiel92/vim-autoformat'
+        Plug 'sbdchd/neoformat'
         Plug 'morhetz/gruvbox'
         Plug 'tpope/vim-fugitive'
         Plug 'junegunn/fzf'

@@ -1,5 +1,6 @@
 #!/bin/bash
-DOTFILES_DIR=$(pwd)
+# The folder this script is in, so it works from anywhere
+DOTFILES_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 BACKUP_DIR="$HOME/.bkp_configs/$TIMESTAMP"
 echo "Starting setup..."
@@ -18,7 +19,7 @@ safe_link() {
     ln -sf "$src" "$dest"
 }
 
-# 1. Ensure Neovim config directory exists
+# Ensure Neovim config directory exists
 mkdir -p ~/.config/nvim
 
 echo "Creating symlinks and backing up old configs..."
@@ -45,12 +46,21 @@ if [ "$(uname)" = "Darwin" ]; then
     fi
 fi
 
-# 3. Bootstrap vim-plug for Neovim if not present
-#if [ ! -f ~/.local/share/nvim/site/autoload/plug.vim ]; then
-#    echo "Installing vim-plug for Neovim..."
-#    curl -fLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
-#       https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-#fi
+# Bootstrap vim-plug for Neovim if not present
+if [ ! -f ~/.local/share/nvim/site/autoload/plug.vim ]; then
+    echo "Installing vim-plug for Neovim..."
+    curl -fsSLo ~/.local/share/nvim/site/autoload/plug.vim --create-dirs \
+        https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+fi
+
+# tmux plugin manager and the plugins listed in .tmux.conf
+for plugin in tpm tmux-resurrect; do
+    if [ ! -d ~/.tmux/plugins/$plugin ]; then
+        echo "Installing $plugin for tmux..."
+        git clone -q --recursive https://github.com/tmux-plugins/$plugin ~/.tmux/plugins/$plugin
+    fi
+done
+
 echo "-----------------------------------------------"
 echo "Setup complete!"
 if [ -d "$BACKUP_DIR" ]; then

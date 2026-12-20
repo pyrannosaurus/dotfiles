@@ -1,11 +1,13 @@
-echo "loading from .bashrc"
+# Only in interactive shells: any output here breaks scp and rsync
+[[ $- == *i* ]] && echo "loading from .bashrc"
 set -o vi
 
-cyan='\e[36m'
-yellow='\e[33m'
-red='\e[31m'
-magenta='\e[35m'
-reset='\e[m'
+# \[ and \] tell bash the codes take up no space, so long commands wrap correctly
+cyan='\[\e[36m\]'
+yellow='\[\e[33m\]'
+red='\[\e[31m\]'
+magenta='\[\e[35m\]'
+reset='\[\e[m\]'
 
 for file in \
     "/usr/share/git-core/contrib/completion/git-prompt.sh" \
@@ -22,7 +24,7 @@ export GIT_PS1_SHOWUNTRACKEDFILES=true
 export GIT_PS1_SHOWSTASHSTATE=true
 export GIT_PS1_SHOWUPSTREAM="auto"
 
-PS1="${cyan}\u${reset}@${red}\H ${yellow}\w${reset}\$(__git_ps1 ' (${magenta}%s${reset})') \$ "
+PS1="${cyan}\u${reset}@${red}\H ${yellow}\w${magenta}\$(__git_ps1 ' (%s)')${reset} \$ "
 
 file="/usr/share/bash-completion/completions/git"
 [ -f "$file" ] && . "$file"

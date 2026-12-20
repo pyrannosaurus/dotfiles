@@ -58,13 +58,15 @@ This config expects the following tools to be installed on your system:
 | Node.js | Required for LSPs | brew install node |
 
 ## Note on Tmux
-Platform-specific tmux configs (.tmux.linux.conf, .tmux.mac.conf) are stored here but are not symlinked automatically. Reference them within your main .tmux.conf based on your OS.
-The .tmux.conf does make an assumption that .tmux.mac.conf is in ~/dotfiles and that a private tmux file is located in ~/.  Adjust accordingly.
+`.tmux.conf` loads `.tmux.mac.conf` or `.tmux.linux.conf` depending on the OS, and expects them in ~/dotfiles. It also loads `~/.tmux.private` if it exists, for anything that should not be in source control.
+
+tmux-resurrect saves all sessions with Ctrl-Space Ctrl-s and restores them with Ctrl-Space Ctrl-r, e.g. after a reboot.
 
 ## NVIM version
-nvim version 11 seems to be necessary in order to define plugins in vimrc instead of lua AND use treesitter.  The "linux" section here https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package seems to be the most straightforward instructions in the event that installing via package manager isn't allowing up to version 11
+nvim version 0.11 seems to be necessary in order to define plugins in vimrc instead of lua AND use treesitter.  The "linux" section here https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package seems to be the most straightforward instructions in the event that installing via package manager isn't allowing up to version 0.11
 
 ## Node
-for using pyright, currently have NVM references in .local_config.  May move to .bashrc.  It is this
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+If Node comes from nvm, add this to `~/.local_config`, which both shells load:
+
+    export NVM_DIR="$HOME/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

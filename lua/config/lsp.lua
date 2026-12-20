@@ -16,10 +16,6 @@ if vim.lsp.enable then
         },
     })
     vim.lsp.enable('lua_ls')
-    -- vim.lsp.config('perlls', {
-    --     cmd = {"/usr/bin/perl", "-MPerl::LanguageServer", "-e", "Perl::LanguageServer::run"}
-    -- })
-    -- vim.lsp.enable('perlls')
 end
 
 -- Show error messages next to the code (off by default since 0.11)

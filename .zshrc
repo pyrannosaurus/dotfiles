@@ -1,5 +1,3 @@
-# autoload -Uz colors && colors
-autoload -U colors && colors
 setopt PROMPT_SUBST
 PROMPT='%F{cyan}%n%f@%F{yellow}%m%f %~ %# '
 # Add Git branch info (built-in Zsh version)

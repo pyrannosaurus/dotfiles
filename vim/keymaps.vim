@@ -1,7 +1,7 @@
 " --- Keybindings ---
 let mapleader = " "
-nnoremap <leader>fm :Autoformat<CR>
-vnoremap <leader>fm :Autoformat<CR>
+nnoremap <leader>fm :Neoformat<CR>
+vnoremap <leader>fm :Neoformat<CR>
 " Clear search highlights
 nnoremap <leader>/ :nohlsearch<CR>
 
