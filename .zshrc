@@ -28,7 +28,6 @@ bindkey -M vicmd '/' history-incremental-search-forward
 # Allow backspace to work normally in insert mode
 bindkey '^?' backward-delete-char
 bindkey '^h' backward-delete-char
-bindkey -M viins 'kj' vi-cmd-mode
 
 # Aliases, PATH and .local_config, shared by bash and zsh
 [ -f "$HOME/dotfiles/shell_common.sh" ] && . "$HOME/dotfiles/shell_common.sh"
