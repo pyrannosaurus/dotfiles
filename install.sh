@@ -63,6 +63,9 @@ check_tool() {
     command -v "$1" >/dev/null || echo "Missing $1. Install with: $2"
 }
 check_tool tree "brew install tree (or your package manager)"
+check_tool fzf "brew install fzf (or your package manager)"
+check_tool rg "brew install ripgrep (or your package manager)"
+check_tool lua-language-server "brew install lua-language-server"
 check_tool pyright "npm install -g pyright"
 check_tool typescript-language-server "npm install -g typescript typescript-language-server"
 check_tool prettier "npm install -g prettier"

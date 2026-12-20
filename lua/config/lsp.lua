@@ -2,11 +2,28 @@
 if vim.lsp.enable then
     vim.lsp.enable('pyright')
     vim.lsp.enable('ts_ls')
+    -- Set up for Neovim's Lua; .hammerspoon/.luarc.json overrides this for Hammerspoon
+    vim.lsp.config('lua_ls', {
+        settings = {
+            Lua = {
+                runtime = { version = 'LuaJIT' },
+                workspace = {
+                    checkThirdParty = false,
+                    library = { vim.env.VIMRUNTIME },
+                    ignoreDir = { '.hammerspoon' },
+                },
+            },
+        },
+    })
+    vim.lsp.enable('lua_ls')
     -- vim.lsp.config('perlls', {
     --     cmd = {"/usr/bin/perl", "-MPerl::LanguageServer", "-e", "Perl::LanguageServer::run"}
     -- })
     -- vim.lsp.enable('perlls')
 end
+
+-- Show error messages next to the code (off by default since 0.11)
+vim.diagnostic.config({ virtual_text = true })
 
 -- Show the completion menu without picking anything until you choose
 vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }
@@ -24,8 +41,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
             gi = vim.lsp.buf.implementation,
             K = vim.lsp.buf.hover,
             ['<leader>e'] = vim.diagnostic.open_float,
-            ['[d'] = vim.diagnostic.goto_prev,
-            [']d'] = vim.diagnostic.goto_next,
+            ['[d'] = function() vim.diagnostic.jump({ count = -1, float = true }) end,
+            [']d'] = function() vim.diagnostic.jump({ count = 1, float = true }) end,
         }
         for lhs, fn in pairs(maps) do
             vim.keymap.set('n', lhs, fn, opts)
