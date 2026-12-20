@@ -1,5 +1,11 @@
 " --- Keybindings ---
 let mapleader = " "
+" Space is only the leader, so it does nothing by itself
+nnoremap <Space> <Nop>
+xnoremap <Space> <Nop>
+" Wait as long as it takes for the rest of a shortcut (Esc cancels)
+set notimeout ttimeout ttimeoutlen=50
+
 nnoremap <leader>fm :Neoformat<CR>
 vnoremap <leader>fm :Neoformat<CR>
 " Clear search highlights
