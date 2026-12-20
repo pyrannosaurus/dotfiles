@@ -29,3 +29,7 @@ bindkey '^h' backward-delete-char
 
 # Aliases, PATH and .local_config, shared by bash and zsh
 [ -f "$HOME/dotfiles/shell_common.sh" ] && . "$HOME/dotfiles/shell_common.sh"
+
+# Fuzzy finder keys: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion.
+# After vi mode, which it adds the keys to
+command -v fzf >/dev/null && source <(fzf --zsh)

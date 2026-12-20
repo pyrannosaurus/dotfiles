@@ -14,6 +14,12 @@ alias la='ls -lAh'
 alias lt='ls -lArth'
 # Two levels deep; add -L 3 to go further
 alias t2='tree -L 2 -C --dirsfirst -I "node_modules|.git|__pycache__|venv"'
+# fzf lists files with ripgrep: faster, includes dotfiles, skips .git and what
+# .gitignore lists. Used by Ctrl-T in the shell and :Files in Vim
+if command -v rg >/dev/null; then
+    export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+fi
 alias grepdev='grep --color=auto --exclude-dir={.git,node_modules,venv,env,__pycache__,site-packages,dist,build,.next,.perl-libs}'
 
 # Machine-specific settings and secrets (not in git). Last, so they win

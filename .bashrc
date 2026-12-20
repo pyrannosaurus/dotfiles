@@ -32,3 +32,7 @@ PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
 # Aliases, PATH and .local_config, shared by bash and zsh
 [ -f "$HOME/dotfiles/shell_common.sh" ] && . "$HOME/dotfiles/shell_common.sh"
+
+# Fuzzy finder keys: Ctrl-R history, Ctrl-T files, Alt-C cd, **<Tab> completion.
+# Interactive shells only, since it would print errors for scp and rsync
+[[ $- == *i* ]] && command -v fzf >/dev/null && eval "$(fzf --bash)"
