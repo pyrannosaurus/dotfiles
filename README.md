@@ -3,8 +3,9 @@
 A portable configuration for Neovim (v0.11+), Vim, Tmux, and Zsh/Bash.
 
 ## Structure
-- `init.lua`: Neovim entry point. Loads `vimrc.vim`, then `lua/config/` (LSP, Treesitter).
-- `vimrc.vim`: Shared Vim/Neovim settings, and the entry point for plain Vim. Loads the files in `vim/` (Plugins, Keybinds, etc.).
+- `vim/`: Vim and Neovim.
+  - `vimrc.vim`: Shared Vim/Neovim settings, and the entry point for plain Vim. Loads the files in `vimscript/` (Plugins, Keybinds, etc.).
+  - `init.lua`: Neovim entry point. Loads `vimrc.vim`, then `lua/config/` (LSP, Treesitter, reviews).
 - `.tmux.conf`: Terminal multiplexer config.
 - `.zshrc` / `.bashrc`: Shell-specific configuration (prompt, vi mode, history).
 - `shell_common.sh`: Aliases and PATH shared by both shells. Expects the repo to be in ~/dotfiles.

@@ -84,7 +84,7 @@ if noice_status then
 end
 
 -- List the Space shortcuts after a short pause. The shortcuts themselves are in
--- vim/keymaps.vim; these are only their names, so update both
+-- vimscript/keymaps.vim; these are only their names, so update both
 local wk_status, wk = pcall(require, 'which-key')
 if wk_status then
     wk.setup({
@@ -106,7 +106,7 @@ if wk_status then
     })
 
     -- It reads the keys after Space itself, so Vim doesn't know what's been typed.
-    -- Pass that on to TypedKeys() in vim/appearance.vim
+    -- Pass that on to TypedKeys() in vimscript/appearance.vim
     local state_status, state = pcall(require, 'which-key.state')
     if state_status and state.step then
         local step = state.step
