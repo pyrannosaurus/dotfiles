@@ -26,6 +26,18 @@ A portable configuration for Neovim (v0.11+), Vim, Tmux, and Zsh/Bash.
    - :PlugInstall
    - :TSUpdate
 
+## Split and window keys
+Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode to use them without a prefix; Esc exits.
+
+| | Hammerspoon | tmux | Vim |
+| :--- | :--- | :--- | :--- |
+| Enter mode | Ctrl-Cmd-w | Ctrl-a w | Space w |
+| Focus | hjkl | hjkl | hjkl |
+| Move to that side | HJKL | HJKL | HJKL |
+| Maximize | F | F | F |
+| New split | | `\|` and `-` | `\|` and `-` |
+| Resize | | arrows | `=` evens out |
+
 ## Backups
 The install.sh script is non-destructive. If it detects existing configuration files, it will move them to a timestamped backup folder in your home directory (e.g., ~/.bkp_configs/20260102_123005) before creating the new symlinks.
 

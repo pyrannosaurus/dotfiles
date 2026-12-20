@@ -4,6 +4,6 @@
 let s:dir = fnamemodify(resolve(expand('<sfile>:p')), ':h') . '/vim/'
 
 " Loaded in this order: appearance needs the plugins' color schemes
-for s:name in ['settings', 'plugins', 'formatting', 'appearance', 'keymaps']
+for s:name in ['settings', 'plugins', 'formatting', 'appearance', 'keymaps', 'splitmode']
     execute 'source' fnameescape(s:dir . s:name . '.vim')
 endfor
