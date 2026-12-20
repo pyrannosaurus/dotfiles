@@ -25,7 +25,18 @@ if exists('+showcmdloc')
     highlight TypedKeys cterm=bold ctermfg=235 ctermbg=180 gui=bold guifg=#282c34 guibg=#e5c07b
     " Vim writes the space key as <20>. Only Neovim can read the keys to reword that
     function! TypedKeys() abort
-        return substitute(nvim_eval_statusline('%S', {}).str, '<20>', 'SPC ', 'g')
+        " The command line already shows what's typed there
+        if mode() ==# 'c'
+            return ''
+        endif
+        " Set while which-key is waiting for a key (lua/config/plugins.lua)
+        let l:typed = get(g:, 'which_key_typed', '')
+        if !empty(l:typed)
+            return substitute(l:typed, '<Space>', 'SPC ', 'g')
+        endif
+        let l:typed = nvim_eval_statusline('%S', {}).str
+        " Shortcuts that run a : command can leave the : behind
+        return l:typed ==# ':' ? '' : substitute(l:typed, '<20>', 'SPC ', 'g')
     endfunction
     let s:keys = has('nvim') ? '%{TypedKeys()}' : '%S'
     " Only the active window gets the badge, not every split
@@ -36,7 +47,8 @@ if exists('+showcmdloc')
         " One status line across the bottom, so the badge is always in the same spot.
         " Each split has its file name at the top instead, bright in the active one
         set laststatus=3
-        let &winbar = ' ' . s:file
+        " The file tree shows how to close it, since its name isn't useful
+        let &winbar = ' %{%&filetype ==# "nerdtree" ? "Space T to close" : "' . s:file . '"%}'
         let &statusline = '%=' . s:badge . '%=' . s:position
         highlight WinBar cterm=bold ctermfg=180 ctermbg=237 gui=bold guifg=#e5c07b guibg=#393f4a
         highlight WinBarNC cterm=NONE ctermfg=245 ctermbg=236 gui=NONE guifg=#848b98 guibg=#31353f

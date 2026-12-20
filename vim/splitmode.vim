@@ -9,11 +9,13 @@ let s:split_keys = {
     \ 'F': '_|', '=': '=', '|': 'v', '-': 's',
     \ }
 let s:tab_keys = {'c': 'tabnew', 'n': 'tabnext', 'N': 'tabprevious'}
+let s:hint = '-- SPLIT MODE --  hjkl: focus | c: new tab | n: next | N: prev | Esc: exit'
 
 function! s:SplitMode() abort
     while 1
         redraw
-        echohl ModeMsg | echo '-- SPLIT MODE -- (Esc to exit)' | echohl None
+        " Cut to the window's width, since a longer message would ask for Enter
+        echohl ModeMsg | echo strcharpart(s:hint, 0, &columns - 1) | echohl None
         let l:char = getchar()
         " Special keys like arrows come back as strings, others as numbers
         let l:key = type(l:char) == type(0) ? nr2char(l:char) : l:char

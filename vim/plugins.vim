@@ -9,6 +9,8 @@ if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
         Plug 'junegunn/fzf'
         Plug 'junegunn/fzf.vim'
         Plug 'christoomey/vim-tmux-navigator'
+        Plug 'mbbill/undotree'
+        Plug 'preservim/nerdtree'
         if has('nvim')
             Plug 'neovim/nvim-lspconfig'
             " The default branch (main) is a rewrite without nvim-treesitter.configs
@@ -16,6 +18,10 @@ if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
             Plug 'navarasu/onedark.nvim'
             Plug 'kylechui/nvim-surround'
             Plug 'lewis6991/gitsigns.nvim'
+            " noice needs nui
+            Plug 'MunifTanjim/nui.nvim'
+            Plug 'folke/noice.nvim'
+            Plug 'folke/which-key.nvim'
         endif
     call plug#end()
 else

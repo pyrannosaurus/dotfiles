@@ -1,4 +1,10 @@
 " --- Keybindings ---
+" The first letter says which mode a map works in:
+"   nnoremap, nmap = normal mode
+"   vnoremap       = visual mode (text selected)
+"   xnoremap       = visual mode too, but not select mode, where typing replaces the text
+" "nore" means the keys on the right keep their built-in meaning, ignoring other maps.
+" Maps without it (nmap) follow other maps
 let mapleader = " "
 " Space is only the leader, so it does nothing by itself
 nnoremap <Space> <Nop>
@@ -43,6 +49,42 @@ nnoremap <leader>N gT
 nnoremap <leader>ff :Files<CR>
 nnoremap <leader>fg :Rg<CR>
 nnoremap <leader>fb :Buffers<CR>
+" Hide the block of text above the file list (I shows it)
+let g:netrw_banner = 0
+" Browse the current file's folder, or go back to the file if already browsing
+nnoremap <expr> <silent> <leader>t &filetype ==# 'netrw' ? ':Rexplore<CR>' : ':Explore<CR>'
+" Show or hide the file tree on the side, starting at the current file
+nnoremap <expr> <silent> <leader>T
+    \ exists('g:NERDTree') && g:NERDTree.IsOpen() ? ':NERDTreeClose<CR>' :
+    \ filereadable(expand('%')) ? ':NERDTreeFind<CR>' : ':NERDTree<CR>'
+" Its own Ctrl-j/k (next/previous sibling) would block moving between splits
+let g:NERDTreeMapJumpNextSibling = ''
+let g:NERDTreeMapJumpPrevSibling = ''
+" Open files in splits with the same keys as everywhere else, instead of s and i.
+" With g in front (g| and g-), the cursor stays in the tree
+let g:NERDTreeMapOpenVSplit = '<Bar>'
+let g:NERDTreeMapOpenSplit = '-'
+" Show files starting with a dot (I in the tree toggles them)
+let g:NERDTreeShowHidden = 1
+" Leave :Explore alone, and keep our status line
+let g:NERDTreeHijackNetrw = 0
+let g:NERDTreeStatusline = -1
+" Quit if the tree is the only thing left, ignoring popups like the : box
+function! s:QuitIfOnlyTree() abort
+    let l:wins = filter(range(1, winnr('$')), {_, w -> win_gettype(w) !=# 'popup'})
+    if tabpagenr('$') == 1 && len(l:wins) == 1 && exists('b:NERDTree') && b:NERDTree.isTabTree()
+        call feedkeys(":quit\<CR>", 'n')
+    endif
+endfunction
+augroup NERDTreeQuit
+    autocmd!
+    autocmd BufEnter * call s:QuitIfOnlyTree()
+augroup END
+
+" Undo history, including branches that Ctrl-r can't reach
+nnoremap <leader>u :UndotreeToggle<CR>
+" Move into the panel when it opens
+let g:undotree_SetFocusWhenToggle = 1
 
 " Git Bindings
 nnoremap <leader>gs :Git<CR>
