@@ -136,7 +136,7 @@ nnoremap <leader>gp :if confirm('Push to remote?', "&Yes\n&No", 2) == 1 <Bar> ex
 nnoremap <leader>gb :Git blame<CR>
 nnoremap <leader>gd :Gvdiffsplit<CR>
 if has('nvim')
-    " Review a PR or branch, or your own changes, like GitHub shows them (lua/config/review.lua)
+    " Review a PR or branch, or your own changes, like GitHub shows them (lua/config/review/)
     nnoremap <leader>gr <Cmd>Review<CR>
     nnoremap <leader>gm <Cmd>ReviewMine<CR>
     nnoremap <leader>go <Cmd>lua require('config.review').open_in_browser()<CR>

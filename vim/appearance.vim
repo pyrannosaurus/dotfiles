@@ -72,7 +72,7 @@ if exists('+showcmdloc')
         " Each split has its file name at the top instead, bright in the active one
         set laststatus=3
         " The file tree and the review's file list say how to close them, since their names
-        " aren't useful. The diffs in a review have their own (lua/config/review.lua)
+        " aren't useful. The diffs in a review have their own (lua/config/review/)
         let &winbar = ' %{%&filetype ==# "nerdtree" ? "Space T to close" : &filetype ==# "DiffviewFiles" ? "Changed files (Space T hides)" : "' . s:file . '"%}'
         let &statusline = '%=' . s:badge . '%=' . s:position
         highlight WinBar cterm=bold ctermfg=180 ctermbg=237 gui=bold guifg=#e5c07b guibg=#393f4a
