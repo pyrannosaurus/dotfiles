@@ -8,6 +8,7 @@ if !empty(globpath(&runtimepath, 'autoload/plug.vim'))
         Plug 'tpope/vim-fugitive'
         Plug 'junegunn/fzf'
         Plug 'junegunn/fzf.vim'
+        Plug 'christoomey/vim-tmux-navigator'
         if has('nvim')
             Plug 'neovim/nvim-lspconfig'
             " The default branch (main) is a rewrite without nvim-treesitter.configs
