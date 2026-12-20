@@ -52,7 +52,7 @@ This config expects the following tools to be installed on your system:
 | Tool | Purpose | Install Command (MacOS) |
 | :--- | :--- | :--- |
 | tree | Folder listing (t2 alias) | brew install tree |
-| fzf | Fuzzy finder (`<leader>ff`, `fg`, `fb`) | brew install fzf |
+| fzf | Fuzzy finder (`<leader>ff`, `fg`, `fb`, `fj`, `fh`) | brew install fzf |
 | ripgrep | Text search in fzf (`<leader>fg`) | brew install ripgrep |
 | lua-language-server | Lua LSP | brew install lua-language-server |
 | Pyright | Python LSP | npm install -g pyright |

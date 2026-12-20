@@ -99,7 +99,7 @@ if wk_status then
             separator = ' ',
             group = '+',
             ellipsis = '...',
-            keys = { Space = 'Space', Esc = 'Esc', BS = 'Backspace' },
+            keys = { Space = 'Space', Esc = 'Esc', BS = 'Backspace', C = 'Ctrl-' },
         },
     })
 
@@ -123,6 +123,8 @@ if wk_status then
         { '<leader>ff', desc = 'Find files' },
         { '<leader>fg', desc = 'Search text in files' },
         { '<leader>fb', desc = 'Open buffers' },
+        { '<leader>fj', desc = 'Jump list' },
+        { '<leader>fh', desc = 'Recent files' },
         { '<leader>fm', desc = 'Format', mode = { 'n', 'v' } },
         { '<leader>g', group = 'git' },
         { '<leader>gs', desc = 'Status' },

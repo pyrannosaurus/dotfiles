@@ -49,6 +49,9 @@ nnoremap <leader>N gT
 nnoremap <leader>ff :Files<CR>
 nnoremap <leader>fg :Rg<CR>
 nnoremap <leader>fb :Buffers<CR>
+" Places you've jumped from (the Ctrl-o/Ctrl-i list), and recently opened files
+nnoremap <leader>fj :Jumps<CR>
+nnoremap <leader>fh :History<CR>
 " Hide the block of text above the file list (I shows it)
 let g:netrw_banner = 0
 " Browse the current file's folder, or go back to the file if already browsing
