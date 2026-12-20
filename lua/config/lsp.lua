@@ -48,11 +48,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.keymap.set('n', lhs, fn, opts)
         end
 
-        -- Completion pops up on trigger characters like "."; Ctrl-Space asks for it
+        -- Completion pops up on trigger characters like "."; Ctrl-x Ctrl-o asks for it
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
         if client and client:supports_method('textDocument/completion') then
             vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-            vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get, opts)
         end
     end,
 })

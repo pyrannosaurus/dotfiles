@@ -31,7 +31,7 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 
 | | Hammerspoon | tmux | Vim |
 | :--- | :--- | :--- | :--- |
-| Enter mode | Ctrl-Cmd-w | Ctrl-a w | Space w |
+| Enter mode | Ctrl-Cmd-w | Ctrl-Space w | Space w |
 | Focus | hjkl | hjkl | hjkl |
 | Move to that side | HJKL | HJKL | HJKL |
 | Maximize | F | F | F |
