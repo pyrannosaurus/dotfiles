@@ -38,7 +38,7 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 | New split | | `\|` and `-` | `\|` and `-` |
 | Resize | | arrows | `=` evens out |
 
-tmux windows and Vim tabs also share keys. These always need the prefix or leader:
+tmux windows and Vim tabs also share keys. These work in the modes too, without the prefix or leader:
 
 | | tmux | Vim |
 | :--- | :--- | :--- |

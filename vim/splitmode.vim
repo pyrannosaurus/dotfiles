@@ -1,5 +1,5 @@
 " --- Split Mode ---
-" <leader>w enters, Esc exits. The split keys from keymaps.vim work without the
+" <leader>w enters, Esc exits. The split and tab keys from keymaps.vim work without the
 " leader, like Hammerspoon's window mode. Vim has no custom modes, so this reads
 " keys in a loop
 " Shared keys: if you change these, update the table in README.md and the other configs
@@ -8,6 +8,7 @@ let s:split_keys = {
     \ 'H': 'H', 'J': 'J', 'K': 'K', 'L': 'L',
     \ 'F': '_|', '=': '=', '|': 'v', '-': 's',
     \ }
+let s:tab_keys = {'c': 'tabnew', 'n': 'tabnext', 'N': 'tabprevious'}
 
 function! s:SplitMode() abort
     while 1
@@ -22,6 +23,7 @@ function! s:SplitMode() abort
         for l:cmd in split(get(s:split_keys, l:key, ''), '\zs')
             execute "normal! \<C-w>" . l:cmd
         endfor
+        execute get(s:tab_keys, l:key, '')
     endwhile
     redraw
     echo ''
