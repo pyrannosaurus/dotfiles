@@ -30,13 +30,5 @@ bindkey '^?' backward-delete-char
 bindkey '^h' backward-delete-char
 bindkey -M viins 'kj' vi-cmd-mode
 
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-
-# Machine-specific settings and secrets (not in git)
-[ -f "$HOME/.local_config" ] && . "$HOME/.local_config"
-
-alias ll='ls -lGh'
-alias la='ls -lAGh'
-alias lt='ls -lArtGh'
+# Aliases, PATH and .local_config, shared by bash and zsh
+[ -f "$HOME/dotfiles/shell_common.sh" ] && . "$HOME/dotfiles/shell_common.sh"

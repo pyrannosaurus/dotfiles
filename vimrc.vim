@@ -83,8 +83,6 @@ endif
 
 " --- Keybindings ---
 let mapleader = " "
-inoremap kj <esc>
-vnoremap kj <esc>
 nnoremap <leader>fm :Autoformat<CR>
 vnoremap <leader>fm :Autoformat<CR>
 nnoremap <C-h> <C-w>h

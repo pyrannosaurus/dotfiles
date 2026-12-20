@@ -24,14 +24,9 @@ export GIT_PS1_SHOWUPSTREAM="auto"
 
 PS1="${cyan}\u${reset}@${red}\H ${yellow}\w${reset}\$(__git_ps1 ' (${magenta}%s${reset})') \$ "
 
-for file in \
-    "/usr/share/bash-completion/completions/git" \
-    "$HOME/.local_config"
-do
-    [ -f "$file" ] && . "$file"
-done
-alias grepdev='grep --color=auto --exclude-dir={.git,node_modules,venv,env,__pycache__,site-packages,dist,build,.next,.perl-libs}'
+file="/usr/share/bash-completion/completions/git"
+[ -f "$file" ] && . "$file"
 PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
-alias ll='ls -lh'
-alias la='ls -lah'
-alias lt='ls -larth'
+
+# Aliases, PATH and .local_config, shared by bash and zsh
+[ -f "$HOME/dotfiles/shell_common.sh" ] && . "$HOME/dotfiles/shell_common.sh"

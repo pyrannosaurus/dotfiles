@@ -6,7 +6,8 @@ A portable configuration for Neovim (v0.11+), Vim, Tmux, and Zsh/Bash.
 - `init.lua`: Neovim entry point (LSP, Treesitter).
 - `vimrc.vim`: Shared Vim/Neovim settings (Plugins, Keybinds).
 - `.tmux.conf`: Terminal multiplexer config.
-- `.zshrc` / `.bashrc`: Shell configurations.
+- `.zshrc` / `.bashrc`: Shell-specific configuration (prompt, vi mode, history).
+- `shell_common.sh`: Aliases and PATH shared by both shells. Expects the repo to be in ~/dotfiles.
 - `.hammerspoon/`: Window management and app shortcuts (macOS only).
 - `.local_config`: Should live in home directory, for anything machine-specific that should not be in source control
 
