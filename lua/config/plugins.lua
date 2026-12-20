@@ -160,4 +160,7 @@ if wk_status then
         { '<leader>u', desc = 'Undo tree' },
         { '<leader>/', desc = 'Clear search highlight' },
     })
+    for n = 1, 9 do
+        wk.add({ { '<leader>' .. n, desc = 'Tab ' .. n } })
+    end
 end

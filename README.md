@@ -40,6 +40,7 @@ Hammerspoon windows, tmux panes and Vim splits share the same keys. Enter a mode
 | Resize | | arrows | `=` evens out |
 | New tab/window | | c | c |
 | Next / previous tab/window | | n / N | n / N |
+| Go to tab/window 1 to 9 | | 1-9 | 1-9 |
 
 In tmux and Vim, these also work outside the mode, after the leader.
 

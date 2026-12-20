@@ -44,6 +44,10 @@ nnoremap <leader>- :split<CR>
 nnoremap <leader>c :tabnew<CR>
 nnoremap <leader>n gt
 nnoremap <leader>N gT
+" Go to tab 1 to 9, like Prefix 1 to 9 in tmux
+for s:n in range(1, 9)
+    execute 'nnoremap <leader>' . s:n . ' ' . s:n . 'gt'
+endfor
 
 " Find files, text in files (needs ripgrep), and open buffers
 nnoremap <leader>ff :Files<CR>
@@ -67,8 +71,43 @@ let g:NERDTreeMapJumpPrevSibling = ''
 " With g in front (g| and g-), the cursor stays in the tree
 let g:NERDTreeMapOpenVSplit = '<Bar>'
 let g:NERDTreeMapOpenSplit = '-'
+" g also works with Enter and t (instead of go and T). In the tree, gt opens a
+" tab in the background rather than going to the next tab; Space n still does that
+let g:NERDTreeMapPreview = 'g<CR>'
+let g:NERDTreeMapOpenInTabSilent = 'gt'
 " Show files starting with a dot (I in the tree toggles them)
 let g:NERDTreeShowHidden = 1
+" Key hints at the top of the tree, in place of its 'Press ? for help' line. The
+" split keys are the ones set above, so update both. NERDTree loads after this
+" file, so this waits until it has
+let s:tree_hints = [
+    \ 'open/new tab : [Enter]/[t]',
+    \ 'split vert/horiz : [|]/[-]',
+    \ 'stay in tree : prepend [g]',
+    \ 'file menu : [m]',
+    \ 'tree up/down : [u]/[C]',
+    \ 'toggle dot files : [I]',
+    \ 'help/close : [?]/[Space T]',
+    \ ]
+function! s:AddTreeHints() abort
+    if !exists('g:NERDTreeUI')
+        return
+    endif
+    let g:NERDTreeUI._dumpHelpOriginal = g:NERDTreeUI._dumpHelp
+    function! g:NERDTreeUI._dumpHelp() abort
+        if self.getShowHelp() || self.isMinimal()
+            return self._dumpHelpOriginal()
+        endif
+        " NERDTree shows lines starting with " as help. Built first, since a " in
+        " the :put line would start a comment
+        let l:lines = map(copy(s:tree_hints), {_, hint -> '" ' . hint})
+        silent put =l:lines
+    endfunction
+endfunction
+augroup TreeHints
+    autocmd!
+    autocmd VimEnter * call s:AddTreeHints()
+augroup END
 " Leave :Explore alone, and keep our status line
 let g:NERDTreeHijackNetrw = 0
 let g:NERDTreeStatusline = -1

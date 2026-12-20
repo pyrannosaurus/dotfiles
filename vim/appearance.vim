@@ -16,6 +16,30 @@ if has('nvim')
     highlight LspReferenceWrite cterm=bold ctermbg=237 guibg=#404060
 endif
 
+" --- Tab Line ---
+" Each tab shows its number, for Space 1 to 9 (like tmux's window list), then its
+" file name, and + if a file in it has unsaved changes
+function! TabLine() abort
+    let l:line = ''
+    for l:tab in range(1, tabpagenr('$'))
+        let l:bufs = tabpagebuflist(l:tab)
+        let l:current = l:bufs[tabpagewinnr(l:tab) - 1]
+        " The file tree, a review's file list and the like aren't useful names, so
+        " use the first real file in the tab instead
+        let l:files = filter(copy(l:bufs), {_, b -> getbufvar(b, '&buftype') ==# ''})
+        let l:buf = getbufvar(l:current, '&buftype') ==# '' || empty(l:files) ? l:current : l:files[0]
+        let l:name = fnamemodify(bufname(l:buf), ':t')
+        let l:modified = !empty(filter(copy(l:bufs), {_, b -> getbufvar(b, '&modified')}))
+        let l:line .= (l:tab == tabpagenr() ? '%#TabLineSel#' : '%#TabLine#')
+        " %NT makes the tab clickable
+        let l:line .= '%' . l:tab . 'T ' . l:tab . ' '
+            \ . escape(empty(l:name) ? '[No Name]' : l:name, '%')
+            \ . (l:modified ? ' +' : '') . ' '
+    endfor
+    return l:line . '%#TabLineFill#%T'
+endfunction
+set tabline=%!TabLine()
+
 " --- Typed Keys ---
 " Show a half-typed command (like 2d or <leader>f) as a bright badge in the middle
 " of the status line, instead of as plain text in the bottom right corner
